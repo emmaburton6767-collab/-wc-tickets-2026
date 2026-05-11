@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WC2026Tickets - World Cup 2026 Tickets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: system-ui, sans-serif; }
+    .ticket-card { transition: all 0.3s; }
+    .ticket-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-white sticky top-0 z-50 shadow">
+    <div class="px-4 py-4 flex justify-between items-center">
+      <div onclick="showPage('home')" class="flex items-center cursor-pointer">
+        <span class="text-3xl font-bold text-green-600">WC</span>
+        <span class="text-2xl font-semibold tracking-tight">2026Tickets</span>
+      </div>
+      <a href="https://wa.me/2347062434052" target="_blank" class="bg-green-600 text-white px-6 py-3 rounded-2xl font-medium flex items-center gap-2 shadow-lg">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span>WhatsApp Us</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+    <div class="max-w-7xl mx-auto px-4 pt-6 pb-24">
+
+      <div class="bg-blue-50 border border-blue-200 rounded-3xl p-5 flex gap-4 mb-8">
+        <i class="fa-solid fa-shield-halved text-3xl text-blue-600 mt-1"></i>
+        <div><strong class="block text-lg">100% Buyer Protection</strong><span class="text-sm text-gray-600">Secure • Fast Delivery</span></div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-6">🔥 Group Stage Matches</h2>
+      <div class="space-y-6" id="group-matches"></div>
+
+      <h2 class="text-2xl font-bold mt-12 mb-6">🏆 Knockout Stage Matches</h2>
+      <div class="space-y-6" id="knockout-matches"></div>
+
+      <div class="text-center text-xs text-gray-500 mt-12">
+        Independent ticket marketplace. Not affiliated with FIFA.<br>
+        Buy at your own risk.
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT DETAIL PAGE -->
+  <div id="detail-page" class="hidden max-w-7xl mx-auto px-4 pt-6">
+    <button onclick="showPage('home')" class="flex items-center gap-2 text-green-600 mb-6 font-medium">
+      ← Back to Matches
+    </button>
+    <div id="event-content" class="bg-white rounded-3xl overflow-hidden shadow"></div>
+  </div>
+
+  <script>
+    const matches = [
+      { id: 0, stage: "group", title: "Argentina vs Brazil", date: "June 15, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "950", desc: "The greatest rivalry in football! Messi vs Brazil stars. Highest demand match!" },
+      { id: 1, stage: "group", title: "Mexico vs South Africa", date: "June 11, 2026", time: "2:00 PM", venue: "Estadio Azteca, Mexico City", price: "650", desc: "Opening match of the 2026 World Cup!" },
+      { id: 2, stage: "group", title: "USA vs Paraguay", date: "June 12, 2026", time: "8:00 PM", venue: "SoFi Stadium, Los Angeles", price: "650", desc: "Host nation USA kicks off their campaign." },
+      { id: 3, stage: "group", title: "Brazil vs Morocco", date: "June 13, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "650", desc: "Five-time champions Brazil." },
+      { id: 4, stage: "group", title: "England vs Iran", date: "June 14, 2026", time: "5:00 PM", venue: "AT&T Stadium, Dallas", price: "650", desc: "England's first group game." },
+      { id: 5, stage: "group", title: "Spain vs Colombia", date: "June 16, 2026", time: "8:00 PM", venue: "SoFi Stadium, Los Angeles", price: "650", desc: "European champions vs strong South Americans." },
+      { id: 6, stage: "group", title: "Germany vs Japan", date: "June 17, 2026", time: "2:00 PM", venue: "MetLife Stadium, New York", price: "650", desc: "Classic European vs Asian clash." },
+      { id: 7, stage: "group", title: "France vs Senegal", date: "June 18, 2026", time: "8:00 PM", venue: "Mercedes-Benz Stadium, Atlanta", price: "650", desc: "Defending champions France." },
+
+      { id: 8, stage: "knockout", title: "Round of 16 - 1", date: "June 28, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "1150", desc: "High intensity knockout football" },
+      { id: 9, stage: "knockout", title: "Round of 16 - 2", date: "June 29, 2026", time: "5:00 PM", venue: "SoFi Stadium, Los Angeles", price: "1150", desc: "High stakes elimination match" },
+      { id: 10, stage: "knockout", title: "Round of 16 - 3", date: "June 30, 2026", time: "8:00 PM", venue: "AT&T Stadium, Dallas", price: "1150", desc: "Knockout football begins" },
+      { id: 11, stage: "knockout", title: "Quarterfinal 1", date: "July 4, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "1150", desc: "Last 8 teams battling" },
+      { id: 12, stage: "knockout", title: "Quarterfinal 2", date: "July 5, 2026", time: "8:00 PM", venue: "SoFi Stadium, Los Angeles", price: "1150", desc: "Quarterfinal showdown" },
+      { id: 13, stage: "knockout", title: "Semifinal 1", date: "July 9, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "1150", desc: "One step away from the Final" },
+      { id: 14, stage: "knockout", title: "Semifinal 2", date: "July 10, 2026", time: "8:00 PM", venue: "SoFi Stadium, Los Angeles", price: "1150", desc: "Second semifinal" },
+      { id: 15, stage: "knockout", title: "Final - FIFA World Cup 2026", date: "July 19, 2026", time: "8:00 PM", venue: "MetLife Stadium, New York", price: "1150", desc: "The biggest match in football!" }
+    ];
+
+    function renderMatches() {
+      const groupContainer = document.getElementById('group-matches');
+      const knockoutContainer = document.getElementById('knockout-matches');
+
+      matches.forEach(match => {
+        const cardHTML = `
+          <div class="ticket-card bg-white border rounded-3xl overflow-hidden cursor-pointer" onclick="showEventDetail(${match.id})">
+            <div class="p-6 flex gap-6">
+              <div class="text-center min-w-[70px]">
+                <div class="text-sm text-gray-500">${match.date.split(',')[0]}</div>
+                <div class="text-5xl font-bold">${match.date.split(' ')[1]}</div>
+              </div>
+              <div class="flex-1">
+                <div class="font-bold text-xl">${match.title}</div>
+                <p class="mt-2 text-gray-600">${match.venue}</p>
+                <p class="text-sm text-gray-500">${match.time}</p>
+              </div>
+            </div>
+            <div class="border-t px-6 py-5 flex justify-between items-center bg-gray-50">
+              <div><span class="text-gray-500 text-sm">From</span><br><span class="text-3xl font-bold">$${match.price}</span></div>
+              <button class="bg-green-600 text-white px-8 py-4 rounded-2xl font-semibold">View Details</button>
+            </div>
+          </div>
+        `;
+
+        if (match.stage === "group") {
+          groupContainer.innerHTML += cardHTML;
+        } else {
+          knockoutContainer.innerHTML += cardHTML;
+        }
+      });
+    }
+
+    function showEventDetail(id) {
+      const m = matches.find(match => match.id === id);
+      if (!m) return;
+
+      document.getElementById('event-content').innerHTML = `
+        <div class="p-6">
+          <span class="inline-block px-4 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">${m.stage === 'group' ? 'Group Stage' : m.title.includes('Final') ? 'FINAL' : m.title.includes('Semi') ? 'SEMIFINAL' : m.title.includes('Quarter') ? 'QUARTERFINAL' : 'ROUND OF 16'}</span>
+          <h1 class="text-3xl font-bold mt-4">${m.title}</h1>
+          <p class="text-gray-600 mt-2">${m.date} • ${m.time}</p>
+          <p class="text-gray-600">${m.venue}</p>
+          <p class="mt-6 text-lg">${m.desc}</p>
+        </div>
+        <div class="border-t px-6 py-8 bg-gray-50 flex justify-between items-center">
+          <div>
+            <span class="text-gray-500">From</span><br>
+            <span class="text-4xl font-bold">$${m.price}</span>
+          </div>
+          <a href="https://wa.me/2347062434052?text=Hi,%20I%20want%20tickets%20for%20${encodeURIComponent(m.title)}" 
+             target="_blank"
+             class="bg-green-600 text-white px-12 py-6 rounded-3xl font-semibold text-lg">
+            Buy via WhatsApp
+          </a>
+        </div>
+      `;
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('detail-page').classList.remove('hidden');
+    }
+
+    function showPage(page) {
+      if (page === 'home') {
+        document.getElementById('home-page').classList.remove('hidden');
+        document.getElementById('detail-page').classList.add('hidden');
+      }
+    }
+
+    window.onload = renderMatches;
+  </script>
+</body>
+</html>
